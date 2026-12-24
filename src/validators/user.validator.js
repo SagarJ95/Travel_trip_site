@@ -10,8 +10,7 @@ export const UserRequestSchema = z.object({
         .string()
         .min(2, "Last Name is required"),
 
-    email: z
-        .email(),
+    email: z.email(),
 
     mobile: z
         .string()
