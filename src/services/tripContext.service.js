@@ -206,7 +206,7 @@ export async function buildTripContext(trip) {
 
         route:[route],
 
-        weather:[weather],
+        weather:weather,
 
         places,
 
