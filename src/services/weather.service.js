@@ -1,6 +1,6 @@
 import {setCache,getCache} from '../cache/cacheService.js'
 
-export async function getWeather(latitude, longitude) {
+export async function getWeather(latitude, longitude,selectedDate,endDate) {
     
     const CacheKey = `weather:${latitude}.${longitude}`
 
@@ -24,15 +24,27 @@ export async function getWeather(latitude, longitude) {
     //     // await setCache(CacheKey,result,1800)
     //     return result
 
+    const currentDate = new Date();
+    const end = new Date(endDate);
 
-    const url = `https://api.weatherapi.com/v1/forecast.json?key=${process.env.WEATHER_API_KEY}&q=${latitude},${longitude}&days=3&aqi=no&alerts=no`;
+    // Calculate days difference (inclusive)
+    const days = Math.ceil(
+    (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
+    Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate()))
+    / (1000 * 60 * 60 * 24)
+    ) + 1;
+
+    const url = `https://api.weatherapi.com/v1/forecast.json?key=${process.env.WEATHER_API_KEY}&q=${latitude},${longitude}&days=${days}&aqi=no&alerts=no`;
 
     const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) {
     throw new Error(`Weather API failed with status ${response.status}`);
     }
     const data = await response.json();
-    return data.forecast.forecastday.map((day) => ({
+    
+    return data.forecast.forecastday
+    .filter((day) => day.date >= selectedDate && day.date <= endDate)
+    .map((day) => ({
         date: day.date,
         temperature: day.day.avgtemp_c,
         condition: day.day.condition.text,

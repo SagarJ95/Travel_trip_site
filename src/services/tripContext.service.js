@@ -26,7 +26,9 @@ export async function buildTripContext(trip) {
 
         weather = await getWeather(
             destination.value.latitude,
-            destination.value.longitude
+            destination.value.longitude,
+            trip.startDate,
+            trip.endDate
         );
 
     } catch (error) {
