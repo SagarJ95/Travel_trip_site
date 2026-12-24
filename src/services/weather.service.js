@@ -32,5 +32,7 @@ export async function getWeather(latitude, longitude) {
     throw new Error(`Weather API failed with status ${response.status}`);
     }
     const data = await response.json();
+console.log("data>>",data)
+    return data;
 }
 
