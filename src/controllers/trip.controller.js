@@ -18,7 +18,7 @@ export async function createTravelPlan(req,res,next) {
        return res.json({
             success: true,
             data: {
-
+                plan_info:tripContext.trip,
                 location:
                     tripContext.location,
 
