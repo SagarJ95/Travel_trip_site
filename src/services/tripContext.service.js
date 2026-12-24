@@ -183,7 +183,7 @@ export async function buildTripContext(trip) {
     
     return {
         success: true,
-        trip: [{
+        trip: {
             from: trip.from,
             to: trip.to,
             days: trip.days,
@@ -193,7 +193,7 @@ export async function buildTripContext(trip) {
             interests: trip.interests,
             startDate: trip.startDate,
             endDate: trip.endDate
-        }],
+        },
 
         location: [{
             from: source,

@@ -133,6 +133,8 @@ export async function generateTravelPlan(tripContext,res) {
             budget: tripContext.budget
         };
 
+        console.log("itineraryData>>>",itineraryData.trip)
+
         const prompt = `
         Create a ${itineraryData.trip.days}-day itinerary.
 
