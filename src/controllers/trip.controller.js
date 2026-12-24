@@ -7,7 +7,7 @@ export async function createTravelPlan(req,res,next) {
     
     try {
         const tripContext =await buildTripContext(req.body);
-        return res.json(tripContext)
+       
         if (!tripContext.success) {
 
             return tripContext;
