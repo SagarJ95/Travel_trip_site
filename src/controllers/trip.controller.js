@@ -7,7 +7,7 @@ export async function createTravelPlan(req,res,next) {
     
     try {
         const tripContext =await buildTripContext(req.body);
-        console.log("tripContext>>>",tripContext)
+        
         if (!tripContext.success) {
 
             return tripContext;
@@ -17,7 +17,7 @@ export async function createTravelPlan(req,res,next) {
 
        return res.json({
             success: true,
-            data: {
+            data: [{
                 plan_info:tripContext.trip,
                 location:
                     tripContext.location,
@@ -51,7 +51,7 @@ export async function createTravelPlan(req,res,next) {
 
                 tips:
                     aiPlan.tips
-            }
+            }]
         });
 
     } catch (error) {

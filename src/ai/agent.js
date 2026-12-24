@@ -19,32 +19,6 @@ const structuredModel =
         travelPlanSchema
     );
 
-const tools = [
-    fligthTool,
-    getTrainsTool,
-    locationTool,
-    placesTool,
-    routesTool,
-    hotelTool,
-    weatherTool,
-    travelKnowledgeTool
-]
-
-// const agent = createAgent({
-//     model,tools,
-//     systemPrompt:`You are an AI Travel Planner.
-//             Use tools to collect real travel information.
-
-//             Rules:
-//             - Use live API tools for flights, trains, hotels, weather, places and routes.
-//             - Never invent API results.
-//             - Use travel knowledge only for descriptions, history and general travel information.
-//             - Respect the user's budget, transport and hotel preference.
-//             - Group nearby attractions.
-//             - Consider weather and travel time.
-//             - Avoid too many attractions in one day.
-//             `
-// })
 
 function compactPlace(place) {
     return {
@@ -133,8 +107,7 @@ export async function generateTravelPlan(tripContext,res) {
             budget: tripContext.budget
         };
 
-        console.log("itineraryData>>>",itineraryData.trip)
-
+       
         const prompt = `
         Create a ${itineraryData.trip.days}-day itinerary.
 
