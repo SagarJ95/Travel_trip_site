@@ -32,7 +32,15 @@ export async function getWeather(latitude, longitude) {
     throw new Error(`Weather API failed with status ${response.status}`);
     }
     const data = await response.json();
-console.log("data>>",data)
-    return data;
+
+    return data.weather.flatMap(({ forecast }) =>
+        forecast.forecastday.map((day) => ({
+            date: day.date,
+            temperature: day.day.avgtemp_c,
+            condition: day.day.condition.text,
+            precipitation: day.day.totalprecip_mm,
+            rain: day.day.daily_will_it_rain === 1,
+        }))
+        );
 }
 
