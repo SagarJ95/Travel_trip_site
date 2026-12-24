@@ -33,7 +33,7 @@ export async function getWeather(latitude, longitude) {
     }
     const data = await response.json();
 
-    return data.weather.flatMap(({ forecast }) =>
+    return data.flatMap(({ forecast }) =>
         forecast.forecastday.map((day) => ({
             date: day.date,
             temperature: day.day.avgtemp_c,
