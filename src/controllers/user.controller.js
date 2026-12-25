@@ -4,7 +4,6 @@ import bcrypt from 'bcrypt'
 import {generateJWTToken} from '../utils/jwt.js'
 import User from '../db/models/users.js'
 import RefreshTokens from '../db/models/refresh_token.js'
-import { email } from 'zod'
 
 const UserSignup = async(req,res)=>{
     try{
