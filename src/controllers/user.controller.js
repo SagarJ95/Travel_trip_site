@@ -13,9 +13,19 @@ const UserSignup = async(req,res)=>{
                 where: { email }
             })
 
+        const checkMobileExist = await User.findOne({
+                where: { mobile }
+            })
+
         if(checkEmailExist){
             return res.status(409).json({
                 message: "Email already used. Please try a different email."
+            });
+        }
+
+        if(checkMobileExist){
+            return res.status(409).json({
+                message: "Mobile already used. Please try a different Mobile."
             });
         }
 
@@ -116,11 +126,21 @@ const UserDetailsUpdate = async(req,res)=>{
                 where: { email }
             })
 
+        const checkMobileExist = await User.findOne({
+                where: { mobile }
+            })
+
          if(!checkEmailExist){
             return res.status(409).json({
                 message: "Email not found"
             });
         }  
+
+         if(checkMobileExist){
+            return res.status(409).json({
+                message: "Mobile already used. Please try a different Mobile."
+            });
+        }
  
         const userinfo = await User.update({
             first_name,last_name,email,mobile
@@ -153,6 +173,8 @@ const userDetails = async(req,res)=>{
                 where: { id }
             })
 
+         
+
          if(!checkUserExist){
             return res.status(409).json({
                 message: "User not found"
@@ -163,6 +185,8 @@ const userDetails = async(req,res)=>{
         const userinfoDetails = await User.findOne({
             where:{id}
         })
+
+        
 
         return res.status(200).json({
             message:"User Details Found Successfully",
