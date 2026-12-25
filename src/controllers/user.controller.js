@@ -17,17 +17,19 @@ const UserSignup = async(req,res)=>{
                 where: { mobile }
             })
 
+         if(checkMobileExist){
+            return res.status(409).json({
+                message: "Mobile already used. Please try a different Mobile."
+            });
+        }
+
         if(checkEmailExist){
             return res.status(409).json({
                 message: "Email already used. Please try a different email."
             });
         }
 
-        if(checkMobileExist){
-            return res.status(409).json({
-                message: "Mobile already used. Please try a different Mobile."
-            });
-        }
+       
 
         if(password != confirm_password){
            return res.status(400).json({
