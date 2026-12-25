@@ -27,8 +27,7 @@ export const UserRequestSchema = z.object({
 
 export const UserLoginRequestSchema = z.object({
 
-    email: z
-        .email(),
+    email: z.string().email("Enter a valid email address"),
 
     password: z
         .string()
