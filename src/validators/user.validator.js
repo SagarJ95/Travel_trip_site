@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { email, z } from "zod";
 
 export const UserRequestSchema = z.object({
 
@@ -27,11 +27,28 @@ export const UserRequestSchema = z.object({
 
 export const UserLoginRequestSchema = z.object({
 
-    mobile: z
-        .string()
-        .min(10, "Mobile is required"),
+    email: z
+        .email(),
 
     password: z
         .string()
         .min(2, "Password is required"),
+});
+
+
+export const UserRequestUpdateSchema = z.object({
+
+    first_name: z
+        .string()
+        .min(2, "First Name is required"),
+
+    last_name: z
+        .string()
+        .min(2, "Last Name is required"),
+
+    email: z.string().email("Enter a valid email address"),
+
+    mobile: z
+        .string()
+        .min(10, "Mobile is required"),
 });

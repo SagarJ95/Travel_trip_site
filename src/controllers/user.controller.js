@@ -4,18 +4,19 @@ import bcrypt from 'bcrypt'
 import {generateJWTToken} from '../utils/jwt.js'
 import User from '../db/models/users.js'
 import RefreshTokens from '../db/models/refresh_token.js'
+import { email } from 'zod'
 
 const UserSignup = async(req,res)=>{
     try{
         const {first_name,last_name,email,mobile,password,confirm_password} = req.body;
 
-        const checkMobileExist = await User.findOne({
-                where: { mobile }
+        const checkEmailExist = await User.findOne({
+                where: { email }
             })
 
-        if(checkMobileExist){
+        if(checkEmailExist){
             return res.status(409).json({
-                message: "Mobile already used. Please try a different mobile number."
+                message: "Email already used. Please try a different email."
             });
         }
 
@@ -61,15 +62,15 @@ const UserSignup = async(req,res)=>{
 
 const Userlogin = async(req,res)=>{
     try{
-        const {mobile,password} = req.body;
+        const {email,password} = req.body;
 
         const user =await User.findOne({
-                    where: { mobile }
+                    where: { email }
                 })
 
         if(!user){
             return res.status(409).json({
-                message: "Mobile number doesn't exits."
+                message: "email doesn't exits."
             });
         }
        
@@ -108,7 +109,81 @@ const Userlogin = async(req,res)=>{
     }
 }
 
+const UserDetailsUpdate = async(req,res)=>{
+    try{
+        let {first_name,last_name,email,mobile}=req.body;
+
+        const checkEmailExist = await User.findOne({
+                where: { email }
+            })
+
+         if(!checkEmailExist){
+            return res.status(409).json({
+                message: "Email not found"
+            });
+        }  
+ 
+        const userinfo = await User.update({
+            first_name,last_name,email,mobile
+            },{
+            where: {
+                id: req.user.id
+            }
+        })
+
+        
+
+        return res.status(200).json({
+            message: "User update successfully",
+            data: [{
+                email: email,
+                name: `${first_name} ${last_name}`
+            }]
+        })
+    }catch(err){
+        return res.status(500).json({
+            message:err
+        })
+    }
+}
+
+const userDetails = async(req,res)=>{
+    try{
+        let id=req.user.id
+        const checkUserExist = await User.findOne({
+                where: { id }
+            })
+
+         if(!checkUserExist){
+            return res.status(409).json({
+                message: "User not found"
+            });
+        }  
+
+
+        const userinfoDetails = await User.findOne({
+            where:{id}
+        })
+
+        return res.status(200).json({
+            message:"User Details Found Successfully",
+            data:[{
+                first_name:userinfoDetails.first_name,
+                last_name:userinfoDetails.last_name,
+                email:userinfoDetails.email,
+                mobile:userinfoDetails.mobile
+            }]
+        })
+    }catch(err){
+        return res.status(500).json({
+            message:err
+        })
+    }
+}
+
 export {
     UserSignup,
-    Userlogin
+    Userlogin,
+    UserDetailsUpdate,
+    userDetails
 }
